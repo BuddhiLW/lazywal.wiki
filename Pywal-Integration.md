@@ -1,4 +1,19 @@
-## Requirements
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
+**Table of Contents**
+
+- [Requirements](#requirements)
+- [Pywal basic workings](#pywal-basic-workings)
+- [Watch pywal changes](#watch-pywal-changes)
+- [Emacs (doom themes) and hot-reloading themes](#emacs-doom-themes-and-hot-reloading-themes)
+    - [Explanation](#explanation)
+    - [Implementation](#implementation)
+    - [Final step](#final-step)
+- [Vim ](#vim)
+
+<!-- markdown-toc end -->
+
+
+# Requirements
 * python (anaconda, conda etc.)
 * pywal
 
@@ -6,7 +21,7 @@
 pip install pywal
 ```
 
-## Pywal basic workings
+# Pywal basic workings
 
 Pywal will cache colors schemes-data in `~/.cache/wal`.
 ```bash
@@ -64,7 +79,7 @@ cat .cache/wal/colors.json
 }
 ```
 
-## Watch pywal changes
+# Watch pywal changes
 Create a watcher for `~/.cache/wal/color.json`.
 
 Mine is called `ewal-watch`, under `~/.local/bin`.
@@ -79,15 +94,15 @@ inotifywait -m -e close_write --format '%w%f' ~/.cache/wal/colors.json |      wh
 done
 ```
 
-## Emacs (doom themes) and hot-reloading themes
-### Explanation
+# Emacs (doom themes) and hot-reloading themes
+## Explanation
 There are two doom themes that can use `pywal` color-schemes: `ewal-doom-one` and `ewal-doom-one-vibrant`.
 
 But, the themes are cached. `M-x theme-load` will use the current wal colors.
 
 So, we must also reload the themes, e.g., `(load-theme 'ewal-doom-one t)`.
 
-### Implementation
+## Implementation
 The following code also will automatically start `ewal-watch`, when we select a `doom-theme`. But, only once, because it checks if there is an existing `ewal-watch` process running.
 
 ```elisp
@@ -130,13 +145,13 @@ If not, start `ewal-watch`."
 ;;; ewal.el ends here
 ```
 
-### Final step
+## Final step
 
 Call this code in your `config.el`.
 
 In my case, I have `(load! "./blw-func/ewal.el")`.
 
 
-## Vim 
+# Vim 
 
 No need to setup anything. It should work out of the box.
